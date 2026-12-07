@@ -5,48 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumber Abadi Motor Samarinda</title>
 <meta name="description" content="Booking servis, kartu member diskon 5%, belanja Shopee, dan lokasi Sumber Abadi Motor Samarinda.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <style>
-  :root{--red:#e10600;--red2:#b30500;--black:#0a0a0a;--card:#161616;--line:#2a2a2a;--white:#fff;--muted:#a8a8a8}
+  :root{--red:#e10600;--red2:#b30500;--bg:#ffffff;--ink:#0a0a0a;--card:#f6f6f6;--line:#dcdcdc;--muted:#6b6b6b}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--black);color:var(--white);line-height:1.5;min-height:100vh}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
   a{color:inherit;text-decoration:none}
-  .page{max-width:480px;margin:0 auto;padding:36px 18px 48px}
+  .page{max-width:480px;margin:0 auto;padding:28px 18px 48px}
 
   /* profil */
-  .profile{text-align:center;margin-bottom:26px}
-  .logo{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 14px;font-size:2.2rem;font-weight:900;border:4px solid var(--white)}
-  h1{font-size:1.4rem;letter-spacing:.03em;text-transform:uppercase}
-  .profile p{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .profile{text-align:center;margin-bottom:22px}
+  .profile h1{margin:0}
+  .profile img{display:block;width:210px;max-width:70%;height:auto;margin:0 auto}
+  .profile p{color:var(--muted);font-size:.92rem;margin-top:2px}
 
   /* tombol */
   .stack{display:flex;flex-direction:column;gap:12px}
-  .btn,summary{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:14px;border:2px solid var(--white);background:var(--black);color:var(--white);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;list-style:none;transition:transform .12s,background .15s,border-color .15s}
+  .btn,summary{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;list-style:none;transition:transform .12s,background .15s,border-color .15s,color .15s}
   summary::-webkit-details-marker{display:none}
-  .btn:hover,summary:hover{transform:translateY(-2px);background:var(--red);border-color:var(--red)}
+  .btn:hover,summary:hover{transform:translateY(-2px);background:var(--red);border-color:var(--red);color:#fff}
   .btn small,summary small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
   .btn:hover small,summary:hover small{color:#ffe0de}
   .ic{font-size:1.4rem;flex:none;width:30px;text-align:center}
   .grow{flex:1}
   .arrow{margin-left:auto;transition:transform .2s}
-  details[open] summary{background:var(--red);border-color:var(--red)}
+  details[open] summary{background:var(--red);border-color:var(--red);color:#fff}
   details[open] summary small{color:#ffe0de}
   details[open] .arrow{transform:rotate(90deg)}
-  .primary{background:var(--red);border-color:var(--red)}
+  .primary{background:var(--red);border-color:var(--red);color:#fff}
   .primary small{color:#ffe0de}
   .primary:hover{background:var(--red2);border-color:var(--red2)}
-
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
   /* isi dropdown */
   .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-top:-6px;padding:20px 16px 18px}
   label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 5px}
   label:first-child{margin-top:0}
-  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--black);color:var(--white);font:inherit}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
   textarea{min-height:70px;resize:vertical}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .submit{margin-top:18px;justify-content:center;background:var(--red);border-color:var(--red)}
+  .submit{margin-top:18px;justify-content:center;background:var(--red);border-color:var(--red);color:#fff}
   .submit:hover{background:var(--red2);border-color:var(--red2)}
   .hint{font-size:.78rem;color:var(--muted);margin-top:10px}
 
@@ -54,11 +52,11 @@
   .terms{list-style:none;margin-bottom:16px;font-size:.9rem}
   .terms li{padding:6px 0 6px 24px;position:relative}
   .terms li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
-  .terms a{color:var(--white);text-decoration:underline;font-weight:700}
-  .next{font-size:.85rem;padding:10px 12px;border-radius:10px;border:1px dashed var(--red);margin-bottom:16px}
+  .terms a{color:var(--red);text-decoration:underline;font-weight:700}
+  .next{font-size:.85rem;padding:10px 12px;border-radius:10px;border:1px dashed var(--red);background:#fff;margin-bottom:16px}
 
   /* kartu */
-  .card{margin-top:18px;border-radius:18px;padding:18px;background:linear-gradient(135deg,var(--red) 0%,#7a0300 100%);border:2px solid var(--white);aspect-ratio:1.62/1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .card{margin-top:18px;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--red) 0%,#7a0300 100%);border:2px solid var(--ink);aspect-ratio:1.62/1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
   .card::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)}
   .card>*{position:relative;z-index:1}
   .card .top{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:.9rem}
@@ -71,7 +69,7 @@
   .card-actions.show{display:flex;flex-direction:column}
   .card-actions .btn{padding:13px 16px;justify-content:center}
 
-  .mapbox{border:2px solid var(--white);border-radius:14px;overflow:hidden;background:var(--card)}
+  .mapbox{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}
   .mapbox iframe{display:block;width:100%;height:260px;border:0}
 
   footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px}
@@ -82,8 +80,7 @@
 <div class="page">
 
   <div class="profile">
-    <div class="logo">S</div>
-    <h1>Sumber Abadi Motor</h1>
+    <h1><img src="logo.webp" alt="Sumber Abadi Motor — Sparepart, Variasi, Services" width="210" height="198"></h1>
     <p>Servis &amp; Sparepart Motor · Samarinda</p>
   </div>
 
