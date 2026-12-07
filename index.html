@@ -43,6 +43,10 @@
   input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
   textarea{min-height:70px;resize:vertical}
+  /* tanggal: teks hitam, latar putih, ikon kalender jelas (termasuk saat HP mode gelap) */
+  input[type=date],select{color-scheme:light;color:#000;background-color:#fff;-webkit-text-fill-color:#000;opacity:1}
+  input[type=date]::-webkit-datetime-edit,input[type=date]::-webkit-datetime-edit-fields-wrapper,input[type=date]::-webkit-datetime-edit-text,input[type=date]::-webkit-datetime-edit-day-field,input[type=date]::-webkit-datetime-edit-month-field,input[type=date]::-webkit-datetime-edit-year-field{color:#000}
+  input[type=date]::-webkit-calendar-picker-indicator{opacity:1;filter:none;cursor:pointer}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .submit{margin-top:18px;justify-content:center;background:var(--red);border-color:var(--red);color:#fff}
   .submit:hover{background:var(--red2);border-color:var(--red2)}
