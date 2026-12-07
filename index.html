@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumber Abadi Motor Samarinda</title>
+<meta name="description" content="Booking servis, kartu member diskon 5%, belanja Shopee, dan lokasi Sumber Abadi Motor Samarinda.">
+<meta name="theme-color" content="#000000">
+<style>
+  :root{--red:#e10600;--red2:#b30500;--black:#0a0a0a;--card:#161616;--line:#2a2a2a;--white:#fff;--muted:#a8a8a8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--black);color:var(--white);line-height:1.5;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:480px;margin:0 auto;padding:36px 18px 48px}
+
+  /* profil */
+  .profile{text-align:center;margin-bottom:26px}
+  .logo{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 14px;font-size:2.2rem;font-weight:900;border:4px solid var(--white)}
+  h1{font-size:1.4rem;letter-spacing:.03em;text-transform:uppercase}
+  .profile p{color:var(--muted);font-size:.92rem;margin-top:4px}
+
+  /* tombol */
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .btn,summary{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:14px;border:2px solid var(--white);background:var(--black);color:var(--white);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;list-style:none;transition:transform .12s,background .15s,border-color .15s}
+  summary::-webkit-details-marker{display:none}
+  .btn:hover,summary:hover{transform:translateY(-2px);background:var(--red);border-color:var(--red)}
+  .btn small,summary small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+  .btn:hover small,summary:hover small{color:#ffe0de}
+  .ic{font-size:1.4rem;flex:none;width:30px;text-align:center}
+  .grow{flex:1}
+  .arrow{margin-left:auto;transition:transform .2s}
+  details[open] summary{background:var(--red);border-color:var(--red)}
+  details[open] summary small{color:#ffe0de}
+  details[open] .arrow{transform:rotate(90deg)}
+  .primary{background:var(--red);border-color:var(--red)}
+  .primary small{color:#ffe0de}
+  .primary:hover{background:var(--red2);border-color:var(--red2)}
+
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* isi dropdown */
+  .body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;margin-top:-6px;padding:20px 16px 18px}
+  label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 5px}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--black);color:var(--white);font:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+  textarea{min-height:70px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .submit{margin-top:18px;justify-content:center;background:var(--red);border-color:var(--red)}
+  .submit:hover{background:var(--red2);border-color:var(--red2)}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+
+  /* syarat member */
+  .terms{list-style:none;margin-bottom:16px;font-size:.9rem}
+  .terms li{padding:6px 0 6px 24px;position:relative}
+  .terms li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
+  .terms a{color:var(--white);text-decoration:underline;font-weight:700}
+  .next{font-size:.85rem;padding:10px 12px;border-radius:10px;border:1px dashed var(--red);margin-bottom:16px}
+
+  /* kartu */
+  .card{margin-top:18px;border-radius:18px;padding:18px;background:linear-gradient(135deg,var(--red) 0%,#7a0300 100%);border:2px solid var(--white);aspect-ratio:1.62/1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)}
+  .card>*{position:relative;z-index:1}
+  .card .top{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:.9rem}
+  .card .badge{background:#000;border-radius:999px;padding:3px 10px;font-size:.68rem;white-space:nowrap}
+  .card .name{font-size:1.25rem;font-weight:900;text-transform:uppercase;word-break:break-word}
+  .card .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.78rem}
+  .card .meta span{display:block;opacity:.75;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em}
+  .card .meta .full{grid-column:1/-1;word-break:break-all}
+  .card-actions{display:none;gap:10px;margin-top:14px}
+  .card-actions.show{display:flex;flex-direction:column}
+  .card-actions .btn{padding:13px 16px;justify-content:center}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px}
+  footer b{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="profile">
+    <div class="logo">S</div>
+    <h1>Sumber Abadi Motor</h1>
+    <p>Servis &amp; Sparepart Motor · Samarinda</p>
+  </div>
+
+  <div class="stack">
+
+    <!-- 1. BOOKING -->
+    <details>
+      <summary><span class="ic">🛠️</span><span class="grow">Booking Servis / Reservasi<small>Kirim jadwal lewat WhatsApp</small></span><span class="arrow">›</span></summary>
+      <form class="body" id="bookingForm">
+        <label for="bNama">Nama</label>
+        <input id="bNama" required placeholder="Nama lengkap">
+        <div class="two">
+          <div><label for="bMotor">Motor</label><input id="bMotor" required placeholder="mis. Beat 2020"></div>
+          <div><label for="bPlat">Plat nomor</label><input id="bPlat" placeholder="KT 1234 XX"></div>
+        </div>
+        <label for="bJenis">Layanan</label>
+        <select id="bJenis">
+          <option>Servis rutin / ganti oli</option>
+          <option>Tune up</option>
+          <option>Servis shock depan</option>
+          <option>CVT / transmisi</option>
+          <option>Ganti komstir</option>
+          <option>Ganti ban dalam / ban luar</option>
+          <option>Servis TB</option>
+          <option>Servis karbu</option>
+          <option>Servis spull</option>
+          <option>Servis gearbox</option>
+          <option>Servis speedometer</option>
+          <option>Servis segitiga</option>
+          <option>Stel velg</option>
+          <option>Infus injektor</option>
+          <option>Ganti kampas rem depan / belakang</option>
+          <option>Upgrade kirian (konsultasi)</option>
+          <option>Ganti body motor kasar / halus</option>
+          <option>Ganti lampu</option>
+          <option>Lainnya</option>
+        </select>
+        <div class="two">
+          <div><label for="bTgl">Tanggal</label><input id="bTgl" type="date" required></div>
+          <div><label for="bJam">Jam</label><input id="bJam" type="time" required></div>
+        </div>
+        <label for="bKeluhan">Keluhan (opsional)</label>
+        <textarea id="bKeluhan" placeholder="Ceritakan keluhan motor Anda"></textarea>
+        <button class="btn submit" type="submit">💬 Kirim via WhatsApp</button>
+      </form>
+    </details>
+
+    <!-- 2. MEMBER -->
+    <details>
+      <summary><span class="ic">💳</span><span class="grow">Kartu Member<small>Diskon 5% di tanggal kembar</small></span><span class="arrow">›</span></summary>
+      <div class="body">
+        <ul class="terms">
+          <li><b>Diskon 5%</b> untuk pembelanjaan</li>
+          <li>Minimal belanja <b>Rp200.000</b></li>
+          <li>Hanya berlaku di <b>tanggal kembar</b> (1.1, 2.2 … 12.12)</li>
+          <li>Bingung? Tanya lewat <a href="https://wa.me/6282225238243" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+        <div class="next" id="nextDate"></div>
+
+        <form id="memberForm">
+          <label for="mNama">Nama</label>
+          <input id="mNama" required placeholder="Nama lengkap">
+          <label for="mDob">Tanggal lahir</label>
+          <input id="mDob" type="date" required>
+          <label for="mHp">Nomor HP / WhatsApp</label>
+          <input id="mHp" type="tel" required inputmode="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+\s\-]{9,16}">
+          <label for="mEmail">Email</label>
+          <input id="mEmail" type="email" required placeholder="nama@email.com">
+          <button class="btn submit" type="submit">Buat Kartu Member</button>
+        </form>
+
+        <div class="card" id="memberCard" hidden>
+          <div class="top"><span>SUMBER ABADI MOTOR</span><span class="badge">MEMBER · 5%</span></div>
+          <div class="name" id="cName"></div>
+          <div class="meta">
+            <div><span>Tgl Lahir</span><i id="cDob" style="font-style:normal"></i></div>
+            <div><span>Nomor</span><i id="cPhone" style="font-style:normal"></i></div>
+            <div class="full"><span>Email</span><i id="cEmail" style="font-style:normal"></i></div>
+          </div>
+        </div>
+        <div class="card-actions" id="cardActions">
+          <button class="btn primary" id="dlCard" type="button">⬇️ Simpan Kartu (PNG)</button>
+          <a class="btn" id="sendMember" target="_blank" rel="noopener">💬 Konfirmasi ke WhatsApp</a>
+        </div>
+        <p class="hint">Data hanya dipakai untuk pendaftaran member dan dikirim lewat WhatsApp ke toko.</p>
+      </div>
+    </details>
+
+    <!-- 3. SHOPEE -->
+    <a class="btn primary" href="https://shopee.co.id/sumberabadisamarinda" target="_blank" rel="noopener">
+      <span class="ic">🛒</span><span class="grow">Belanja Online di Shopee<small>@sumberabadisamarinda</small></span><span class="arrow">›</span>
+    </a>
+
+    <!-- 4. INSTAGRAM -->
+    <a class="btn" href="https://instagram.com/sumberabadi.official" target="_blank" rel="noopener">
+      <span class="ic">📸</span><span class="grow">Instagram<small>@sumberabadi.official</small></span><span class="arrow">›</span>
+    </a>
+    <a class="btn" href="https://instagram.com/sumberabadi.parts" target="_blank" rel="noopener">
+      <span class="ic">⚙️</span><span class="grow">Instagram Sparepart<small>@sumberabadi.parts</small></span><span class="arrow">›</span>
+    </a>
+
+    <!-- 5. TIKTOK -->
+    <a class="btn" href="https://www.tiktok.com/@sam.samarinda" target="_blank" rel="noopener">
+      <span class="ic">🎵</span><span class="grow">TikTok<small>@sam.samarinda</small></span><span class="arrow">›</span>
+    </a>
+
+    <!-- 6. LOKASI -->
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sumber+Abadi+Motor+Samarinda" target="_blank" rel="noopener">
+      <span class="ic">📍</span><span class="grow">Lokasi Toko<small>Buka di Google Maps</small></span><span class="arrow">›</span>
+    </a>
+
+    <!-- WA -->
+    <a class="btn" href="https://wa.me/6282225238243" target="_blank" rel="noopener">
+      <span class="ic">💬</span><span class="grow">Chat WhatsApp<small>0822-2523-8243</small></span><span class="arrow">›</span>
+    </a>
+  </div>
+
+  <footer>© <span id="yr"></span> <b>Sumber Abadi Motor</b> Samarinda</footer>
+</div>
+
+<script>
+(function(){
+  var WA = "6282225238243";
+  var $ = function(id){return document.getElementById(id)};
+  $("yr").textContent = new Date().getFullYear();
+
+  function fmtDate(iso){
+    return new Date(iso+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  }
+
+  // Booking -> WhatsApp
+  var today = new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  $("bTgl").min = today.toISOString().slice(0,10);
+  $("bookingForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var plat = $("bPlat").value.trim();
+    var t = "Halo Sumber Abadi Motor, saya ingin booking servis:\n"+
+      "• Nama: "+$("bNama").value.trim()+"\n"+
+      "• Motor: "+$("bMotor").value.trim()+(plat?" ("+plat.toUpperCase()+")":"")+"\n"+
+      "• Layanan: "+$("bJenis").value+"\n"+
+      "• Jadwal: "+fmtDate($("bTgl").value)+", jam "+$("bJam").value+"\n"+
+      "• Keluhan: "+($("bKeluhan").value.trim()||"-");
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank","noopener");
+  });
+
+  // Tanggal kembar berikutnya (tanggal = bulan)
+  var now = new Date(), t0 = new Date(now.getFullYear(),now.getMonth(),now.getDate()), nt;
+  for (var i=0;i<2&&!nt;i++){
+    for (var m=1;m<=12;m++){
+      var d = new Date(now.getFullYear()+i,m-1,m);
+      if (d>=t0){nt=d;break;}
+    }
+  }
+  var diff = Math.round((nt-t0)/86400000);
+  $("nextDate").innerHTML = "🗓️ Tanggal kembar berikutnya: <b>"+nt.getDate()+"."+(nt.getMonth()+1)+"</b> ("+
+    nt.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+") — "+
+    (diff===0?"<b>hari ini!</b>":diff+" hari lagi");
+
+  // Kartu member
+  var cd = null;
+  $("memberForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    cd = {nama:$("mNama").value.trim(),dob:fmtDate($("mDob").value),hp:$("mHp").value.trim(),email:$("mEmail").value.trim()};
+    $("cName").textContent = cd.nama;
+    $("cDob").textContent = cd.dob;
+    $("cPhone").textContent = cd.hp;
+    $("cEmail").textContent = cd.email;
+    $("memberCard").hidden = false;
+    $("cardActions").classList.add("show");
+    $("sendMember").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(
+      "Halo Sumber Abadi Motor, saya mendaftar kartu member:\n• Nama: "+cd.nama+
+      "\n• Tgl lahir: "+cd.dob+"\n• Nomor: "+cd.hp+"\n• Email: "+cd.email);
+    $("memberCard").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  // Simpan kartu sebagai PNG
+  $("dlCard").addEventListener("click",function(){
+    if(!cd) return;
+    var W=900,H=556,c=document.createElement("canvas");c.width=W;c.height=H;
+    var x=c.getContext("2d");
+    var g=x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,"#e10600");g.addColorStop(1,"#7a0300");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle="rgba(255,255,255,.1)";x.beginPath();x.arc(W-30,30,170,0,7);x.fill();
+    x.strokeStyle="#fff";x.lineWidth=8;x.strokeRect(4,4,W-8,H-8);
+    x.fillStyle="#fff";x.font="800 34px system-ui,sans-serif";x.fillText("SUMBER ABADI MOTOR",48,76);
+    x.font="700 22px system-ui,sans-serif";x.fillText("MEMBER · DISKON 5%",48,114);
+    x.font="900 54px system-ui,sans-serif";
+    var nm=cd.nama.toUpperCase();while(x.measureText(nm).width>W-96&&nm.length>3)nm=nm.slice(0,-1);
+    x.fillText(nm,48,300);
+    x.font="500 24px system-ui,sans-serif";x.globalAlpha=.85;
+    x.fillText("Tgl Lahir: "+cd.dob,48,400);
+    x.fillText("Nomor: "+cd.hp,48,444);
+    x.fillText("Email: "+cd.email,48,488);
+    var a=document.createElement("a");a.download="kartu-member-sumber-abadi.png";a.href=c.toDataURL("image/png");a.click();
+  });
+})();
+</script>
+</body>
+</html>
