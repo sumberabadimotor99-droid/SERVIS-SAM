@@ -114,7 +114,7 @@
         <input id="bTgl" type="date" required>
         <label for="bKeluhan">Keluhan (opsional)</label>
         <textarea id="bKeluhan" placeholder="Ceritakan keluhan motor Anda"></textarea>
-        <button class="btn submit" type="submit">💬 Kirim via WhatsApp</button>
+        <a class="btn submit" id="sendBooking" href="#" target="_blank" rel="noopener">💬 Kirim via WhatsApp</a>
       </form>
     </details>
 
@@ -196,8 +196,10 @@
   // Booking -> WhatsApp
   var today = new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
   $("bTgl").min = today.toISOString().slice(0,10);
-  $("bookingForm").addEventListener("submit",function(e){
-    e.preventDefault();
+  // Tombol WhatsApp adalah tautan biasa (bukan window.open) supaya tidak diblokir browser
+  $("sendBooking").addEventListener("click",function(e){
+    var f = $("bookingForm");
+    if (!f.checkValidity()){ e.preventDefault(); f.reportValidity(); return; }
     var plat = $("bPlat").value.trim();
     var t = "Halo Sumber Abadi Motor, saya ingin booking servis:\n"+
       "• Nama: "+$("bNama").value.trim()+"\n"+
@@ -205,8 +207,10 @@
       "• Layanan: "+$("bJenis").value+"\n"+
       "• Tanggal: "+fmtDate($("bTgl").value)+"\n"+
       "• Keluhan: "+($("bKeluhan").value.trim()||"-");
-    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank","noopener");
+    this.href = "https://wa.me/"+WA+"?text="+encodeURIComponent(t);
   });
+  // Enter di dalam form = tekan tombol kirim
+  $("bookingForm").addEventListener("submit",function(e){ e.preventDefault(); $("sendBooking").click(); });
 
   // Tanggal kembar berikutnya (tanggal = bulan)
   var now = new Date(), t0 = new Date(now.getFullYear(),now.getMonth(),now.getDate()), nt;
