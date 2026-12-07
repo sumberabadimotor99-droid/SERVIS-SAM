@@ -71,6 +71,9 @@
   .card-actions.show{display:flex;flex-direction:column}
   .card-actions .btn{padding:13px 16px;justify-content:center}
 
+  .mapbox{border:2px solid var(--white);border-radius:14px;overflow:hidden;background:var(--card)}
+  .mapbox iframe{display:block;width:100%;height:260px;border:0}
+
   footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px}
   footer b{color:var(--red)}
 </style>
@@ -134,7 +137,7 @@
           <li><b>Diskon 5%</b> untuk pembelanjaan</li>
           <li>Minimal belanja <b>Rp200.000</b></li>
           <li>Hanya berlaku di <b>tanggal kembar</b> (1.1, 2.2 … 12.12)</li>
-          <li>Kartu member bisa <b>ambil di bengkel</b> — <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=T5hML6zbiA6lJNktWJxfsA&heading=265.22&pitch=0.92" target="_blank" rel="noopener">📍 lihat lokasi di Maps</a></li>
+          <li>Kartu member bisa <b>ambil di bengkel</b> — <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=T5hML6zbiA6lJNktWJxfsA&heading=269.02&pitch=-3.12" target="_blank" rel="noopener">📍 lihat lokasi di Maps</a></li>
           <li>Bingung? Tanya lewat <a href="https://wa.me/6282225238243" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <div class="next" id="nextDate"></div>
@@ -187,7 +190,11 @@
     </a>
 
     <!-- 6. LOKASI -->
-    <a class="btn" href="https://www.google.com/maps/@?api=1&map_action=pano&pano=T5hML6zbiA6lJNktWJxfsA&heading=265.22&pitch=0.92" target="_blank" rel="noopener">
+    <div class="mapbox">
+      <iframe title="Foto lokasi Sumber Abadi Motor (Street View)" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1sT5hML6zbiA6lJNktWJxfsA!2m2!1d-0.4698359!2d117.1388918!3f269.02!4f-3.12!5f0.7820865974627469"></iframe>
+    </div>
+    <a class="btn" href="https://www.google.com/maps/@?api=1&map_action=pano&pano=T5hML6zbiA6lJNktWJxfsA&heading=269.02&pitch=-3.12" target="_blank" rel="noopener">
       <span class="ic">📍</span><span class="grow">Lokasi Toko<small>Buka di Google Maps</small></span><span class="arrow">›</span>
     </a>
 
