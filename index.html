@@ -59,19 +59,10 @@
   .terms a{color:var(--red);text-decoration:underline;font-weight:700}
   .next{font-size:.85rem;padding:10px 12px;border-radius:10px;border:1px dashed var(--red);background:#fff;margin-bottom:16px}
 
-  /* kartu */
-  .card{margin-top:18px;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--red) 0%,#7a0300 100%);border:2px solid var(--ink);aspect-ratio:1.62/1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-  .card::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1)}
-  .card>*{position:relative;z-index:1}
-  .card .top{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:.9rem}
-  .card .badge{background:#000;border-radius:999px;padding:3px 10px;font-size:.68rem;white-space:nowrap}
-  .card .name{font-size:1.25rem;font-weight:900;text-transform:uppercase;word-break:break-word}
-  .card .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.78rem}
-  .card .meta span{display:block;opacity:.75;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em}
-  .card .meta .full{grid-column:1/-1;word-break:break-all}
-  .card-actions{display:none;gap:10px;margin-top:14px}
-  .card-actions.show{display:flex;flex-direction:column}
-  .card-actions .btn{padding:13px 16px;justify-content:center}
+  /* konfirmasi member */
+  .ok{margin-top:16px;padding:14px;border-radius:12px;background:#fff;border:2px solid var(--red)}
+  .ok p{font-size:.9rem;font-weight:600}
+  .ok .btn{margin-top:12px;text-decoration:none}
 
   footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:30px}
   footer b{color:var(--red)}
@@ -152,18 +143,9 @@
           <button class="btn submit" type="submit">Buat Kartu Member</button>
         </form>
 
-        <div class="card" id="memberCard" hidden>
-          <div class="top"><span>SUMBER ABADI MOTOR</span><span class="badge">MEMBER · 5%</span></div>
-          <div class="name" id="cName"></div>
-          <div class="meta">
-            <div><span>Tgl Lahir</span><i id="cDob" style="font-style:normal"></i></div>
-            <div><span>Nomor</span><i id="cPhone" style="font-style:normal"></i></div>
-            <div class="full"><span>Email</span><i id="cEmail" style="font-style:normal"></i></div>
-          </div>
-        </div>
-        <div class="card-actions" id="cardActions">
-          <button class="btn primary" id="dlCard" type="button">⬇️ Simpan Kartu (PNG)</button>
-          <a class="btn" id="sendMember" target="_blank" rel="noopener">💬 Konfirmasi ke WhatsApp</a>
+        <div class="ok" id="memberOk" hidden>
+          <p>✅ Data sudah siap. Kirim ke WhatsApp toko, lalu ambil kartu member di bengkel.</p>
+          <a class="btn submit" id="sendMember" target="_blank" rel="noopener">💬 Kirim Data via WhatsApp</a>
         </div>
         <p class="hint">Data hanya dipakai untuk pendaftaran member dan dikirim lewat WhatsApp ke toko.</p>
       </div>
@@ -239,43 +221,15 @@
     nt.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+") — "+
     (diff===0?"<b>hari ini!</b>":diff+" hari lagi");
 
-  // Kartu member
-  var cd = null;
+  // Daftar member -> kirim ke WhatsApp
   $("memberForm").addEventListener("submit",function(e){
     e.preventDefault();
-    cd = {nama:$("mNama").value.trim(),dob:fmtDate($("mDob").value),hp:$("mHp").value.trim(),email:$("mEmail").value.trim()};
-    $("cName").textContent = cd.nama;
-    $("cDob").textContent = cd.dob;
-    $("cPhone").textContent = cd.hp;
-    $("cEmail").textContent = cd.email;
-    $("memberCard").hidden = false;
-    $("cardActions").classList.add("show");
+    var cd = {nama:$("mNama").value.trim(),dob:fmtDate($("mDob").value),hp:$("mHp").value.trim(),email:$("mEmail").value.trim()};
     $("sendMember").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(
       "Halo Sumber Abadi Motor, saya mendaftar kartu member:\n• Nama: "+cd.nama+
       "\n• Tgl lahir: "+cd.dob+"\n• Nomor: "+cd.hp+"\n• Email: "+cd.email);
-    $("memberCard").scrollIntoView({behavior:"smooth",block:"center"});
-  });
-
-  // Simpan kartu sebagai PNG
-  $("dlCard").addEventListener("click",function(){
-    if(!cd) return;
-    var W=900,H=556,c=document.createElement("canvas");c.width=W;c.height=H;
-    var x=c.getContext("2d");
-    var g=x.createLinearGradient(0,0,W,H);
-    g.addColorStop(0,"#e10600");g.addColorStop(1,"#7a0300");
-    x.fillStyle=g;x.fillRect(0,0,W,H);
-    x.fillStyle="rgba(255,255,255,.1)";x.beginPath();x.arc(W-30,30,170,0,7);x.fill();
-    x.strokeStyle="#fff";x.lineWidth=8;x.strokeRect(4,4,W-8,H-8);
-    x.fillStyle="#fff";x.font="800 34px system-ui,sans-serif";x.fillText("SUMBER ABADI MOTOR",48,76);
-    x.font="700 22px system-ui,sans-serif";x.fillText("MEMBER · DISKON 5%",48,114);
-    x.font="900 54px system-ui,sans-serif";
-    var nm=cd.nama.toUpperCase();while(x.measureText(nm).width>W-96&&nm.length>3)nm=nm.slice(0,-1);
-    x.fillText(nm,48,300);
-    x.font="500 24px system-ui,sans-serif";x.globalAlpha=.85;
-    x.fillText("Tgl Lahir: "+cd.dob,48,400);
-    x.fillText("Nomor: "+cd.hp,48,444);
-    x.fillText("Email: "+cd.email,48,488);
-    var a=document.createElement("a");a.download="kartu-member-sumber-abadi.png";a.href=c.toDataURL("image/png");a.click();
+    $("memberOk").hidden = false;
+    $("memberOk").scrollIntoView({behavior:"smooth",block:"center"});
   });
 })();
 </script>
