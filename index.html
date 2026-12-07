@@ -118,10 +118,8 @@
           <option>Ganti lampu</option>
           <option>Lainnya</option>
         </select>
-        <div class="two">
-          <div><label for="bTgl">Tanggal</label><input id="bTgl" type="date" required></div>
-          <div><label for="bJam">Jam</label><input id="bJam" type="time" required></div>
-        </div>
+        <label for="bTgl">Tanggal</label>
+        <input id="bTgl" type="date" required>
         <label for="bKeluhan">Keluhan (opsional)</label>
         <textarea id="bKeluhan" placeholder="Ceritakan keluhan motor Anda"></textarea>
         <button class="btn submit" type="submit">💬 Kirim via WhatsApp</button>
@@ -221,7 +219,7 @@
       "• Nama: "+$("bNama").value.trim()+"\n"+
       "• Motor: "+$("bMotor").value.trim()+(plat?" ("+plat.toUpperCase()+")":"")+"\n"+
       "• Layanan: "+$("bJenis").value+"\n"+
-      "• Jadwal: "+fmtDate($("bTgl").value)+", jam "+$("bJam").value+"\n"+
+      "• Tanggal: "+fmtDate($("bTgl").value)+"\n"+
       "• Keluhan: "+($("bKeluhan").value.trim()||"-");
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank","noopener");
   });
